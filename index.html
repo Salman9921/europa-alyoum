@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أوروبا اليوم – أخبار العرب في أوروبا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #111111;
+      --ink-mid:  #333333;
+      --ink-soft: #666666;
+      --rule:     #222222;
+      --rule-light: #cccccc;
+      --paper:    #f9f7f2;
+      --accent:   #b00020;
+      --white:    #ffffff;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--ink);
+      color: #aaa;
+      font-size: 12px;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar span { letter-spacing: 0.5px; }
+    .topbar .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: 6px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-top: 5px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 24px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .masthead-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(40px, 8vw, 80px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .masthead-name span { color: var(--accent); }
+    .masthead-tagline {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .masthead-rule {
+      border: none;
+      border-top: 3px double var(--rule);
+      margin: 14px 0 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      gap: 0;
+      border-bottom: 3px solid var(--rule);
+      overflow-x: auto;
+      background: var(--white);
+    }
+    nav button {
+      background: none;
+      border: none;
+      border-left: 1px solid var(--rule-light);
+      padding: 10px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button:first-child { border-left: none; }
+    nav button:hover, nav button.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+    .breaking-banner {
+      background: var(--accent);
+      color: var(--white);
+      padding: 8px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .breaking-label {
+      background: var(--white);
+      color: var(--accent);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+    .breaking-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+    /* ── GRID ── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 2px solid var(--rule);
+      margin-top: 20px;
+    }
+    @media (max-width: 768px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+
+    .news-col {
+      padding: 16px 20px;
+      border-left: 1px solid var(--rule-light);
+    }
+    .news-col:last-child { border-left: none; }
+    .news-col:first-child { border-left: none; }
+
+    .col-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    /* ── ARTICLE CARD ── */
+    .article-card {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule-light);
+      cursor: pointer;
+    }
+    .article-card:last-child { border-bottom: none; }
+    .article-card:hover .article-title { color: var(--accent); }
+
+    .article-source {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .article-title {
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      transition: color 0.15s;
+    }
+    .article-title.large {
+      font-size: 26px;
+    }
+    .article-excerpt {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .article-meta .tag {
+      background: var(--ink);
+      color: var(--white);
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .translate-badge {
+      font-size: 10px;
+      color: var(--ink-soft);
+      border: 1px solid var(--rule-light);
+      padding: 1px 5px;
+    }
+
+    /* ── FEATURED STORY ── */
+    .featured-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0;
+      border-top: 2px solid var(--rule);
+      margin-top: 20px;
+    }
+    @media (max-width: 768px) { .featured-row { grid-template-columns: 1fr; } }
+
+    .featured-main {
+      padding: 20px;
+      border-left: 1px solid var(--rule-light);
+    }
+    .featured-sidebar { padding: 20px; }
+
+    .section-head {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--ink-soft);
+      border-bottom: 3px solid var(--rule);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* ── STATUS ── */
+    .status-bar {
+      text-align: center;
+      padding: 24px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid var(--rule-light);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 3px double var(--rule);
+      margin-top: 40px;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    footer strong { color: var(--ink); }
+
+    /* ── ERROR ── */
+    .error-msg {
+      background: #fff3f3;
+      border: 1px solid #ffcccc;
+      border-right: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 13px;
+      color: var(--ink-mid);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      max-width: 700px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--ink-mid);
+    }
+    .modal-source {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .modal-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--ink-mid);
+      border-top: 1px solid var(--rule-light);
+      padding-top: 16px;
+    }
+    .modal-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .modal-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><span class="live-dot"></span> تحديث مباشر كل 30 دقيقة</span>
+  <span id="current-time"></span>
+  <span>أخبار العرب في أوروبا</span>
+</div>
+
+<div class="masthead">
+  <div class="masthead-name">أوروبا <span>اليوم</span></div>
+  <div class="masthead-tagline">آخر الأخبار الأوروبية بالعربية · مترجم من المصادر الأصلية</div>
+  <hr class="masthead-rule" />
+</div>
+
+<nav id="category-nav">
+  <button class="active" data-cat="all" onclick="filterCategory('all',this)">الكل</button>
+  <button data-cat="world" onclick="filterCategory('world',this)">العالم</button>
+  <button data-cat="europe" onclick="filterCategory('europe',this)">أوروبا</button>
+  <button data-cat="politics" onclick="filterCategory('politics',this)">سياسة</button>
+  <button data-cat="economy" onclick="filterCategory('economy',this)">اقتصاد</button>
+  <button data-cat="tech" onclick="filterCategory('tech',this)">تكنولوجيا</button>
+</nav>
+
+<div class="breaking-banner" id="breaking-banner" style="display:none">
+  <span class="breaking-label">عاجل</span>
+  <span class="breaking-text" id="breaking-text"></span>
+</div>
+
+<div class="container">
+  <div id="status" class="status-bar">
+    جارٍ تحميل الأخبار... <span class="spinner"></span>
+  </div>
+
+  <div id="featured-row" class="featured-row" style="display:none">
+    <div class="featured-main">
+      <div class="section-head">القصة الرئيسية</div>
+      <div id="featured-article"></div>
+    </div>
+    <div class="featured-sidebar">
+      <div class="section-head">أحدث الأخبار</div>
+      <div id="sidebar-articles"></div>
+    </div>
+  </div>
+
+  <div id="news-grid" class="news-grid" style="display:none">
+    <div class="news-col">
+      <div class="col-label">أخبار دولية</div>
+      <div id="col-world"></div>
+    </div>
+    <div class="news-col">
+      <div class="col-label">أخبار أوروبية</div>
+      <div id="col-europe"></div>
+    </div>
+    <div class="news-col">
+      <div class="col-label">اقتصاد وتكنولوجيا</div>
+      <div id="col-economy"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>أوروبا اليوم</strong> · جميع الأخبار مترجمة من مصادرها الأصلية ومنسوبة إليها ·
+  المصادر: BBC عربي، DW عربي، France 24، Euronews، Reuters
+  <br><br>
+  <small>هذا الموقع يعرض ملخصات وروابط للمصادر الأصلية. جميع حقوق المحتوى محفوظة لأصحابها.</small>
+</footer>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-source" id="modal-source"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener">← اقرأ المقال الكامل في المصدر الأصلي</a>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// RSS FEED SOURCES (European Arabic news)
+// ══════════════════════════════════════════
+const FEEDS = [
+  { name: 'BBC عربي',    url: 'https://feeds.bbci.co.uk/arabic/rss.xml',                   cat: 'world'   },
+  { name: 'DW عربي',     url: 'https://rss.dw.com/rdf/rss-ar-all',                         cat: 'europe'  },
+  { name: 'France 24',   url: 'https://www.france24.com/ar/rss',                            cat: 'world'   },
+  { name: 'Euronews',    url: 'https://ar.euronews.com/rss?level=theme&name=news',          cat: 'europe'  },
+  { name: 'Reuters عربي',url: 'https://feeds.reuters.com/reuters/MENtopNews',              cat: 'world'   },
+];
+
+// CORS proxy (free tier – for demo/dev use)
+const PROXY = 'https://api.allorigins.win/get?url=';
+
+let allArticles = [];
+let currentCat = 'all';
+
+// ══════════════════════════════════════════
+// TIME
+// ══════════════════════════════════════════
+function updateTime() {
+  const now = new Date();
+  document.getElementById('current-time').textContent =
+    now.toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' })
+    + ' · '
+    + now.toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
+}
+updateTime();
+setInterval(updateTime, 60000);
+
+// ══════════════════════════════════════════
+// TRANSLATE via Google (free endpoint)
+// ══════════════════════════════════════════
+async function translateText(text) {
+  if (!text || text.trim() === '') return '';
+  // Detect if already Arabic
+  if (/[\u0600-\u06FF]/.test(text)) return text;
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    return data[0].map(s => s[0]).join('');
+  } catch {
+    return text; // fallback: show original
+  }
+}
+
+// ══════════════════════════════════════════
+// PARSE RSS
+// ══════════════════════════════════════════
+function parseRSS(xmlText, source, cat) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlText, 'text/xml');
+  const items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
+  return items.map(item => ({
+    title:   item.querySelector('title')?.textContent?.trim() || '',
+    excerpt: item.querySelector('description')?.textContent?.replace(/<[^>]+>/g,'').trim().slice(0,200) || '',
+    link:    item.querySelector('link')?.textContent?.trim() || '#',
+    date:    item.querySelector('pubDate')?.textContent || '',
+    source, cat,
+    id: Math.random().toString(36).slice(2),
+    titleAr: '', excerptAr: ''
+  }));
+}
+
+// ══════════════════════════════════════════
+// FETCH ALL FEEDS
+// ══════════════════════════════════════════
+async function fetchFeeds() {
+  const results = await Promise.allSettled(
+    FEEDS.map(async feed => {
+      const res = await fetch(PROXY + encodeURIComponent(feed.url));
+      const json = await res.json();
+      return parseRSS(json.contents, feed.name, feed.cat);
+    })
+  );
+  let articles = [];
+  results.forEach(r => { if (r.status === 'fulfilled') articles = articles.concat(r.value); });
+  return articles;
+}
+
+// ══════════════════════════════════════════
+// TRANSLATE BATCH (limit to keep it fast)
+// ══════════════════════════════════════════
+async function translateBatch(articles) {
+  // Translate first 20 articles titles; rest stay original
+  const toTranslate = articles.slice(0, 20);
+  await Promise.all(toTranslate.map(async a => {
+    a.titleAr   = await translateText(a.title);
+    a.excerptAr = await translateText(a.excerpt.slice(0, 120));
+  }));
+  // Rest: mark as original language
+  articles.slice(20).forEach(a => { a.titleAr = a.title; a.excerptAr = a.excerpt; });
+  return articles;
+}
+
+// ══════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  try {
+    return new Date(dateStr).toLocaleString('ar-EG', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  } catch { return ''; }
+}
+
+function articleHTML(a, large = false) {
+  const title = a.titleAr || a.title;
+  const excerpt = a.excerptAr || a.excerpt;
+  return `
+    <div class="article-card" onclick="openModal('${a.id}')">
+      <div class="article-source">${a.source}</div>
+      <div class="article-title ${large ? 'large' : ''}">${title}</div>
+      ${excerpt ? `<div class="article-excerpt">${excerpt}…</div>` : ''}
+      <div class="article-meta">
+        <span class="tag">${categoryLabel(a.cat)}</span>
+        ${formatDate(a.date) ? `<span>${formatDate(a.date)}</span>` : ''}
+        <span class="translate-badge">مترجم</span>
+      </div>
+    </div>`;
+}
+
+function categoryLabel(cat) {
+  const map = { world:'عالم', europe:'أوروبا', politics:'سياسة', economy:'اقتصاد', tech:'تقنية' };
+  return map[cat] || cat;
+}
+
+function renderAll() {
+  const filtered = currentCat === 'all' ? allArticles : allArticles.filter(a => a.cat === currentCat);
+
+  if (filtered.length === 0) {
+    document.getElementById('status').innerHTML = '<div class="error-msg">لم يتم العثور على مقالات. حاول مرة أخرى لاحقاً.</div>';
+    return;
+  }
+
+  document.getElementById('status').style.display = 'none';
+
+  // Breaking news banner
+  const banner = document.getElementById('breaking-banner');
+  if (filtered[0]) {
+    banner.style.display = 'flex';
+    document.getElementById('breaking-text').textContent = filtered[0].titleAr || filtered[0].title;
+  }
+
+  // Featured + sidebar
+  const featuredRow = document.getElementById('featured-row');
+  featuredRow.style.display = 'grid';
+  document.getElementById('featured-article').innerHTML = articleHTML(filtered[0], true);
+  document.getElementById('sidebar-articles').innerHTML = filtered.slice(1, 6).map(a => articleHTML(a)).join('');
+
+  // 3-column grid
+  const grid = document.getElementById('news-grid');
+  grid.style.display = 'grid';
+  const world   = filtered.filter(a => a.cat === 'world').slice(0, 5);
+  const europe  = filtered.filter(a => a.cat === 'europe').slice(0, 5);
+  const economy = filtered.filter(a => ['economy','tech'].includes(a.cat)).slice(0, 5);
+
+  const fallback = filtered.slice(6);
+  document.getElementById('col-world').innerHTML   = (world.length   ? world   : fallback.slice(0,4)).map(a => articleHTML(a)).join('');
+  document.getElementById('col-europe').innerHTML  = (europe.length  ? europe  : fallback.slice(4,8)).map(a => articleHTML(a)).join('');
+  document.getElementById('col-economy').innerHTML = (economy.length ? economy : fallback.slice(8,12)).map(a => articleHTML(a)).join('');
+}
+
+// ══════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════
+function openModal(id) {
+  const a = allArticles.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('modal-source').textContent = a.source;
+  document.getElementById('modal-title').textContent  = a.titleAr || a.title;
+  document.getElementById('modal-body').textContent   = a.excerptAr || a.excerpt || 'لا يوجد ملخص متاح.';
+  document.getElementById('modal-link').href          = a.link;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+// ══════════════════════════════════════════
+// FILTER
+// ══════════════════════════════════════════
+function filterCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+async function init() {
+  try {
+    document.getElementById('status').innerHTML = 'جارٍ جلب الأخبار من المصادر الأوروبية... <span class="spinner"></span>';
+    const raw = await fetchFeeds();
+    document.getElementById('status').innerHTML = 'جارٍ الترجمة إلى العربية... <span class="spinner"></span>';
+    allArticles = await translateBatch(raw);
+    renderAll();
+    // Auto-refresh every 30 minutes
+    setInterval(async () => {
+      const fresh = await fetchFeeds();
+      allArticles = await translateBatch(fresh);
+      renderAll();
+    }, 30 * 60 * 1000);
+  } catch (err) {
+    document.getElementById('status').innerHTML =
+      `<div class="error-msg">تعذّر تحميل الأخبار: ${err.message}<br>تحقق من اتصالك بالإنترنت وأعد تحميل الصفحة.</div>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
